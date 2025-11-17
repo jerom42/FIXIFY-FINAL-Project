@@ -26,8 +26,21 @@ public class DummyData {
     private static List<Booking> bookings = new ArrayList<>();
 
     static {
+        // Initialize current user as a provider
+        currentUser = new User(
+                "provider_current",
+                "John",
+                "Provider",
+                "provider@example.com",
+                "password123",
+                "09171234567",
+                "Manila",
+                UserRole.PROVIDER,
+                "https://example.com/provider_avatar.jpg",
+                Arrays.asList("Plumbing", "Electrical", "General Repair")
+        );
 
-        // add ng user if need pa ng marami sa provider
+        // Add providers
         providers.add(new User(
                 "provider_1",
                 "Franz",
@@ -105,15 +118,20 @@ public class DummyData {
                 "https://example.com/avatar6.jpg",
                 Arrays.asList("Painting", "Wall Painting", "Portrait")
         ));
+
+        // Add current user to providers list
+        providers.add(currentUser);
+
 //------------------------------------ end of provider data --------------------------------------//
-        // Job Requests
+
+        // Job Requests - Provider specific job requests
         providerJobRequests.add(new JobRequest(
                 "1",
                 "Fix Leaky Faucet",
                 "Kitchen faucet is leaking badly, needs immediate repair",
-                "Pending",
                 "$75",
                 "123 Main St, Manila",
+                "Plumbing",
                 "1 hour ago"
         ));
 
@@ -121,9 +139,9 @@ public class DummyData {
                 "2",
                 "Install Light Fixture",
                 "Need new ceiling light installed in living room",
-                "In Progress",
                 "$120",
                 "456 Oak Ave, Quezon City",
+                "Electrical",
                 "3 hours ago"
         ));
 
@@ -131,34 +149,47 @@ public class DummyData {
                 "3",
                 "Aircon Cleaning",
                 "Annual maintenance for 2 split-type aircons",
-                "Accepted",
                 "$150",
                 "789 Elm St, Makati",
+                "Aircon",
                 "5 hours ago"
         ));
 
+        // Set status for provider job requests
+        providerJobRequests.get(0).setStatus("Pending");
+        providerJobRequests.get(1).setStatus("In Progress");
+        providerJobRequests.get(2).setStatus("Accepted");
+
+        // Public job requests (for provider home screen)
         jobRequests.addAll(providerJobRequests);
-        jobRequests.add(new JobRequest(
+
+        JobRequest job4 = new JobRequest(
                 "4",
                 "Paint Living Room",
                 "Need walls painted in neutral color",
-                "Completed",
                 "$200",
                 "321 Pine Rd, Pasig",
+                "Painting",
                 "1 day ago"
-        ));
+        );
+        job4.setStatus("Completed");
+        jobRequests.add(job4);
 
-        jobRequests.add(new JobRequest(
+        JobRequest job5 = new JobRequest(
                 "5",
                 "Fix Door Lock",
                 "Main door lock is broken and won't open properly",
-                "Pending",
                 "$80",
                 "654 Maple Dr, Taguig",
+                "Locksmith",
                 "2 days ago"
-        ));
+        );
+        job5.setStatus("Pending");
+        jobRequests.add(job5);
+
 //---------------------------------- end of job req ----------------------------------------------//
-        // BOOKINGS DATA - Example data ng bookings; add na lang if kulang pa hihi
+
+        // BOOKINGS DATA
         bookings.add(new Booking(
                 "booking_1",
                 "Plumbing",
@@ -224,8 +255,10 @@ public class DummyData {
                 BookingStatus.ACCEPTED,
                 "$1100"
         ));
+
 //------------------------------------- end of bookings data -------------------------------------//
-        // CHAT MESSAGES DATA - Example conversations
+
+        // CHAT MESSAGES DATA
         chatMessages.add(new ChatMessage(
                 "msg_1",
                 "provider_1",
@@ -305,6 +338,7 @@ public class DummyData {
                 "2025-10-31 9:15 AM",
                 true
         ));
+
 //-----------------------------------------chat messages history ---------------------------------//
 
         // Portfolio Items
@@ -372,63 +406,65 @@ public class DummyData {
                 ""
         ));
 
-        // Reviews
+
         reviews.add(new Review(
                 "rev_1",
-                "Franz Bin Laden",
+                "Maria Santos",
                 5.0f,
                 "Excellent work! Very professional and finished on time.",
                 "2025-10-28",
-                "provider_1"
+                "https://example.com/client1.jpg"
         ));
 
         reviews.add(new Review(
                 "rev_2",
-                "Carlo Stalin",
+                "Juan Dela Cruz",
                 4.5f,
                 "Great service, but arrived 15 minutes late. Otherwise perfect!",
                 "2025-10-27",
-                "provider_2"
+                "https://example.com/client2.jpg"
         ));
 
         reviews.add(new Review(
                 "rev_3",
-                "Robb Amin",
+                "Anna Reyes",
                 5.0f,
                 "Highly recommended! Very skilled and friendly.",
                 "2025-10-26",
-                "provider_3"
+                "https://example.com/client3.jpg"
         ));
 
         reviews.add(new Review(
                 "rev_4",
-                "James Jung-il",
+                "Pedro Garcia",
                 4.0f,
                 "Good work, reasonable price. Would hire again.",
                 "2025-10-25",
-                "provider_4"
+                "https://example.com/client4.jpg"
         ));
 
         reviews.add(new Review(
                 "rev_5",
-                "David Heidler",
+                "Lisa Tan",
                 3.5f,
                 "Work was okay, but communication could be better.",
                 "2025-10-24",
-                "provider_5"
+                "https://example.com/client5.jpg"
         ));
 
         reviews.add(new Review(
                 "rev_6",
-                "Jerome Akhundzada",
+                "Michael Lim",
                 5.0f,
-                "Amazing service Hihi",
+                "Amazing service! Will definitely hire again.",
                 "2025-10-29",
-                "provider_6"
+                "https://example.com/client6.jpg"
         ));
     }
 
     //-------------------------------------------end for reviews -------------------------------------//
+
+    // Get current logged-in user
     public static User getCurrentUser() {
         return currentUser;
     }
@@ -465,6 +501,183 @@ public class DummyData {
         return bookings;
     }
 
+    // Get public job requests for provider home screen
+    public static List<JobRequest> getPublicJobRequests() {
+        List<JobRequest> publicJobs = new ArrayList<>();
+
+        JobRequest job1 = new JobRequest();
+        job1.setId("job_1");
+        job1.setTitle("Fix Kitchen Sink");
+        job1.setDescription("Leaking faucet needs immediate repair");
+        job1.setBudget("₱1,500 - ₱2,000");
+        job1.setLocation("Makati City");
+        job1.setCategory("Plumbing");
+        job1.setPostedTime("2 hours ago");
+        job1.setClientId("client_1");
+        job1.setClientName("Maria Santos");
+        publicJobs.add(job1);
+
+        JobRequest job2 = new JobRequest();
+        job2.setId("job_2");
+        job2.setTitle("House Cleaning Service");
+        job2.setDescription("Need deep cleaning for 3-bedroom house");
+        job2.setBudget("₱2,500 - ₱3,000");
+        job2.setLocation("Quezon City");
+        job2.setCategory("Cleaning");
+        job2.setPostedTime("5 hours ago");
+        job2.setClientId("client_2");
+        job2.setClientName("Juan Dela Cruz");
+        publicJobs.add(job2);
+
+        JobRequest job3 = new JobRequest();
+        job3.setId("job_3");
+        job3.setTitle("Electrical Wiring Repair");
+        job3.setDescription("Need electrician to fix faulty wiring in living room");
+        job3.setBudget("₱3,000 - ₱4,000");
+        job3.setLocation("Pasig City");
+        job3.setCategory("Electrical");
+        job3.setPostedTime("1 day ago");
+        job3.setClientId("client_3");
+        job3.setClientName("Anna Reyes");
+        publicJobs.add(job3);
+
+        JobRequest job4 = new JobRequest();
+        job4.setId("job_4");
+        job4.setTitle("Garden Landscaping");
+        job4.setDescription("Need landscaping for small backyard garden");
+        job4.setBudget("₱5,000 - ₱7,000");
+        job4.setLocation("Taguig City");
+        job4.setCategory("Landscaping");
+        job4.setPostedTime("3 hours ago");
+        job4.setClientId("client_4");
+        job4.setClientName("Pedro Garcia");
+        publicJobs.add(job4);
+
+        JobRequest job5 = new JobRequest();
+        job5.setId("job_5");
+        job5.setTitle("Aircon Repair & Maintenance");
+        job5.setDescription("2 units need cleaning and repair");
+        job5.setBudget("₱2,000 - ₱3,500");
+        job5.setLocation("Mandaluyong City");
+        job5.setCategory("Aircon");
+        job5.setPostedTime("6 hours ago");
+        job5.setClientId("client_5");
+        job5.setClientName("Lisa Tan");
+        publicJobs.add(job5);
+
+        return publicJobs;
+    }
+    // Get bookings specifically for providers
+    public static List<Booking> getProviderBookingsActivity() {
+        List<Booking> providerBookings = new ArrayList<>();
+
+        // Create provider-specific bookings
+        providerBookings.add(new Booking(
+                "provider_booking_1",
+                "Plumbing",
+                "Maria Santos",
+                "Fix Leaky Kitchen Faucet",
+                "2025-11-05",
+                "10:00 AM",
+                BookingStatus.ACCEPTED,
+                "₱1,500"
+        ));
+
+        providerBookings.add(new Booking(
+                "provider_booking_2",
+                "Electrical",
+                "Juan Dela Cruz",
+                "Install Light Fixtures",
+                "2025-11-06",
+                "2:00 PM",
+                BookingStatus.IN_PROGRESS,
+                "₱3,000"
+        ));
+
+        providerBookings.add(new Booking(
+                "provider_booking_3",
+                "Painting",
+                "Anna Reyes",
+                "Paint Living Room Walls",
+                "2025-11-01",
+                "9:00 AM",
+                BookingStatus.COMPLETED,
+                "₱4,500"
+        ));
+
+        providerBookings.add(new Booking(
+                "provider_booking_4",
+                "Aircon",
+                "Pedro Garcia",
+                "Aircon Cleaning & Maintenance",
+                "2025-11-07",
+                "11:00 AM",
+                BookingStatus.PENDING,
+                "₱2,000"
+        ));
+
+        providerBookings.add(new Booking(
+                "provider_booking_5",
+                "Carpentry",
+                "Lisa Tan",
+                "Furniture Assembly",
+                "2025-11-08",
+                "3:00 PM",
+                BookingStatus.ACCEPTED,
+                "₱2,500"
+        ));
+
+        return providerBookings;
+    }
+
+    // Get jobs accepted by current provider
+    public static List<JobRequest> getMyAcceptedJobs() {
+        List<JobRequest> myJobs = new ArrayList<>();
+
+        JobRequest job1 = new JobRequest();
+        job1.setId("my_job_1");
+        job1.setTitle("Kitchen Sink Repair");
+        job1.setDescription("Fix leaking kitchen sink");
+        job1.setBudget("₱1,500");
+        job1.setLocation("Makati City");
+        job1.setPostedTime("Accepted 2 days ago");
+        job1.setStatus("In Progress");
+        job1.setClientId("client_1");
+        job1.setClientName("Maria Santos");
+        myJobs.add(job1);
+
+        JobRequest job2 = new JobRequest();
+        job2.setId("my_job_2");
+        job2.setTitle("Bathroom Deep Cleaning");
+        job2.setDescription("Deep clean 2 bathrooms");
+        job2.setBudget("₱2,000");
+        job2.setLocation("Quezon City");
+        job2.setPostedTime("Accepted yesterday");
+        job2.setStatus("Scheduled");
+        job2.setClientId("client_2");
+        job2.setClientName("Juan Dela Cruz");
+        myJobs.add(job2);
+
+        JobRequest job3 = new JobRequest();
+        job3.setId("my_job_3");
+        job3.setTitle("Living Room Painting");
+        job3.setDescription("Paint living room walls");
+        job3.setBudget("₱4,500");
+        job3.setLocation("Pasig City");
+        job3.setPostedTime("Accepted 1 week ago");
+        job3.setStatus("Scheduled for tomorrow");
+        job3.setClientId("client_3");
+        job3.setClientName("Anna Reyes");
+        myJobs.add(job3);
+
+        return myJobs;
+    }
+
+    // Get all providers
+    public static List<User> getAllProviders() {
+        return providers;
+    }
+
     // Method para maget natin yung messages sa specific naprovider
     public static List<ChatMessage> getMessagesForProvider(String providerId) {
         List<ChatMessage> filtered = new ArrayList<>();
@@ -486,7 +699,7 @@ public class DummyData {
         return null;
     }
 
-    // Helper method to get portfolio items for a specific provider
+
     public static List<PortfolioItem> getPortfolioItemsForProvider(String providerId) {
         List<PortfolioItem> providerPortfolio = new ArrayList<>();
         for (PortfolioItem item : portfolioItems) {
@@ -495,5 +708,41 @@ public class DummyData {
             }
         }
         return providerPortfolio;
+    }
+
+
+    public static List<Review> getReviewsForProvider(String providerId) {
+
+        return reviews;
+    }
+    public static List<Booking> getProviderBookings() {
+        List<Booking> providerBookings = new ArrayList<>();
+
+        // Filter bookings to show only those relevant to providers
+        for (Booking booking : bookings) {
+            // For demo, assume provider is involved in these bookings
+            if (!booking.getStatus().equals(BookingStatus.PENDING)) {
+                providerBookings.add(booking);
+            }
+        }
+
+        return providerBookings;
+    }
+    
+    public static List<JobRequest> getJobRequestsForProvider(String providerId) {
+        List<JobRequest> providerJobs = new ArrayList<>();
+
+
+        if (providerId.equals("provider_1")) {
+            providerJobs.add(providerJobRequests.get(0));
+            providerJobs.add(providerJobRequests.get(2));
+        } else if (providerId.equals("provider_2")) {
+            providerJobs.add(providerJobRequests.get(1));
+            providerJobs.add(providerJobRequests.get(3));
+        } else if (providerId.equals("provider_3")) {
+            providerJobs.add(providerJobRequests.get(2));
+        }
+
+        return providerJobs;
     }
 }

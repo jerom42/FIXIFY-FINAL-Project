@@ -1,4 +1,3 @@
-// models/JobRequest.java - Updated with category field
 package com.example.fixify.models;
 
 import java.io.Serializable;
@@ -9,7 +8,7 @@ public class JobRequest implements Serializable {
     private String description;
     private String budget;
     private String location;
-    private String category;  // ADD THIS
+    private String category;
     private String postedTime;
     private String status;
     private String clientId;
@@ -71,11 +70,11 @@ public class JobRequest implements Serializable {
         this.location = location;
     }
 
-    public String getCategory() {  // ADD THIS METHOD
+    public String getCategory() {
         return category;
     }
 
-    public void setCategory(String category) {  // ADD THIS METHOD
+    public void setCategory(String category) {
         this.category = category;
     }
 

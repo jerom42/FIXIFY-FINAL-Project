@@ -84,10 +84,7 @@ public class JobDetailsActivity extends AppCompatActivity {
     }
 
     private void acceptJob() {
-        // Here you would typically:
-        // 1. Call API to accept job
-        // 2. Create booking entry
-        // 3. Send notification to client
+
 
         Toast.makeText(this, "Job accepted successfully! 🎉", Toast.LENGTH_LONG).show();
 

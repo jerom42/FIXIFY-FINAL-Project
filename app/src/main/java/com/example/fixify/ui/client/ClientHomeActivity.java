@@ -188,10 +188,7 @@ public class ClientHomeActivity extends AppCompatActivity {
                 "Budget: " + job.getBudget());
 
         builder.setPositiveButton("Yes, Accept", (dialog, which) -> {
-            // Here you would typically:
-            // 1. Send acceptance to backend
-            // 2. Create a booking
-            // 3. Notify the client
+
 
             showAcceptanceConfirmation(job);
         });

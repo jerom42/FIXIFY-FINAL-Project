@@ -83,7 +83,7 @@ public class JobRequestAdapter extends RecyclerView.Adapter<JobRequestAdapter.Jo
             holder.tvPostedTime.setVisibility(View.GONE);
         }
 
-        // Set category - FIXED: Check if view exists and method exists
+        // Set category - Check if view exists and method exists
         if (holder.chipCategory != null) {
             try {
                 String category = job.getCategory();

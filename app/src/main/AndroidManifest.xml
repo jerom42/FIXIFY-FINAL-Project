@@ -13,6 +13,12 @@
         android:theme="@style/Theme.Fixify"
         tools:targetApi="31">
         <activity
+            android:name=".ui.provider.ProviderBookingsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.provider.ProviderBrowseServicesActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.client.JobDetailsActivity"
             android:exported="false" />
         <activity
