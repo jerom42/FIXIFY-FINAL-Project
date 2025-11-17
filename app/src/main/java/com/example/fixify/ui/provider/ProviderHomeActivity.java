@@ -55,11 +55,6 @@ public class ProviderHomeActivity extends AppCompatActivity {
         rvMyActiveJobs = findViewById(R.id.rvMyActiveJobs);
         BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
 
-        // Set welcome message
-        User currentUser = DummyData.getCurrentUser();
-        if (currentUser != null) {
-            tvWelcome.setText("Welcome back, " + currentUser.getFirstName() + "!");
-        }
 
         // Set statistics (dummy data)
         tvTotalEarnings.setText("₱12,500");
@@ -101,7 +96,7 @@ public class ProviderHomeActivity extends AppCompatActivity {
                 startActivity(new Intent(this, ProviderBrowseServicesActivity.class));
                 return true;
             } else if (itemId == R.id.nav_bookings) {
-                startActivity(new Intent(this, BookingsActivity.class));
+                startActivity(new Intent(this, ProviderBookingsActivity.class));
                 return true;
             } else if (itemId == R.id.nav_profile) {
                 startActivity(new Intent(this, ProviderProfileActivity.class));
@@ -129,7 +124,7 @@ public class ProviderHomeActivity extends AppCompatActivity {
 
     private void setupMyActiveJobs() {
         // Get jobs accepted by this provider (from DummyData or database)
-        List<JobRequest> myJobs = DummyData.getMyAcceptedJobs(); // You'll need to add this
+        List<JobRequest> myJobs = DummyData.getMyAcceptedJobs();
 
         // If no method exists, create dummy list
         if (myJobs == null || myJobs.isEmpty()) {

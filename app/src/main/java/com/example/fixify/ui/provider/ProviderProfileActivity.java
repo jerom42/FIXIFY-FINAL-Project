@@ -11,8 +11,6 @@ import com.example.fixify.R;
 import com.example.fixify.adapters.JobRequestAdapter;
 import com.example.fixify.data.DummyData;
 import com.example.fixify.models.User;
-import com.example.fixify.ui.client.BookingsActivity;
-import com.example.fixify.ui.client.BrowseServicesActivity;
 import com.example.fixify.utils.SessionManager;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
@@ -94,10 +92,10 @@ public class ProviderProfileActivity extends AppCompatActivity {
                 startActivity(intent);
                 return true;
             } else if (itemId == R.id.nav_browse) {
-                startActivity(new Intent(this, BrowseServicesActivity.class));
+                startActivity(new Intent(this, ProviderBrowseServicesActivity.class));
                 return true;
             } else if (itemId == R.id.nav_bookings) {
-                startActivity(new Intent(this, BookingsActivity.class));
+                startActivity(new Intent(this, ProviderBookingsActivity.class));
                 return true;
             } else if (itemId == R.id.nav_profile) {
                 return true;
@@ -123,13 +121,13 @@ public class ProviderProfileActivity extends AppCompatActivity {
 
     private double getProviderRating(User user) {
         // Mock ratings based on user ID
-        int id = Integer.parseInt(user.getUserId().replaceAll("[^0-9]", ""));
+        long id = Long.parseLong(user.getUserId().replaceAll("[^0-9]", ""));
         return 4.0 + (id % 10) * 0.1;
     }
 
-    private int getProviderReviewCount(User user) {
+    private long getProviderReviewCount(User user) {
         // Mock review count
-        int id = Integer.parseInt(user.getUserId().replaceAll("[^0-9]", ""));
+        long id = Long.parseLong(user.getUserId().replaceAll("[^0-9]", ""));
         return 50 + (id * 15);
     }
 
