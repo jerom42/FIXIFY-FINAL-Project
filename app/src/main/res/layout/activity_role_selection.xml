@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#2D3748">
+
+    <ImageView
+        android:layout_width="176dp"
+        android:layout_height="194dp"
+        android:contentDescription="Logo"
+        android:src="@drawable/fixifylogo" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Choose Your Role"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#F6FAFF"
+        android:layout_marginTop="2dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tell us how you'll use FIXify to\nconnect with your community."
+        android:textSize="14sp"
+        android:textColor="#BFB8B8"
+        android:gravity="center"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="48dp" />
+
+    <Button
+        android:id="@+id/btnNeedService"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="@string/i_need_service"
+        android:textSize="16sp"
+        android:backgroundTint="@color/primary_orange"
+        app:cornerRadius="8dp" />
+
+    <Button
+        android:id="@+id/btnOfferService"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="@string/i_offer_service"
+        android:textSize="16sp"
+        android:backgroundTint="@color/primary_orange"
+        android:layout_marginTop="16dp"
+        app:cornerRadius="8dp" />
+
+</LinearLayout>

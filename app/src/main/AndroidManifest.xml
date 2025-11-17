@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/fixifylogo"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/fixifylogo"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Fixify"
+        tools:targetApi="31">
+        <activity
+            android:name=".ui.client.JobDetailsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".adapters.ScheduleAdapter"
+            android:exported="false" />
+        <activity
+            android:name=".models.DaySchedule"
+            android:exported="false" />
+        <activity
+            android:name=".ui.provider.SchedulesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".adapters.MessageHistoryAdapter"
+            android:exported="false" />
+        <activity
+            android:name=".models.MessageThread"
+            android:exported="false" />
+        <activity
+            android:name=".ui.client.MessagesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.client.PostJobActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.client.EditProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.provider.ProviderHomeActivity"
+            android:exported="false" /> <!-- Para sa Splash Screen - LAUNCHER -->
+        <activity
+            android:name=".ui.splash.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Fixify">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity> <!-- Auth Activities -->
+        <activity
+            android:name=".ui.auth.RoleSelectionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.auth.LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.auth.RegisterActivity"
+            android:exported="false" /> <!-- Client Activities -->
+        <activity
+            android:name=".ui.client.ClientHomeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.client.BrowseServicesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.client.BookingsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.client.ClientProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.client.ChatActivity"
+            android:exported="false" /> <!-- Provider Activities -->
+        <activity
+            android:name=".ui.provider.ProviderProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.provider.ProviderDetailsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.provider.CreateJobRequestActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.provider.BookingRequestActivity"
+            android:exported="false" />
+    </application>
+
+</manifest>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="service_categories">
+        <item>Select a category</item>
+        <item>Home Improvement</item>
+        <item>Cleaning</item>
+        <item>Plumbing</item>
+        <item>Electrical</item>
+        <item>Gardening</item>
+        <item>Technology</item>
+        <item>Construction</item>
+        <item>Photography</item>
+        <item>Mobile Development</item>
+        <item>Other</item>
+    </string-array>
+</resources>
